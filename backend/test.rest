@@ -1,0 +1,77 @@
+### Health Check
+curl http://localhost:9005/health
+
+
+### Register a new Admin user
+curl -X POST http://localhost:9005/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "admin@microloan.com",
+    "password": "Admin123!",
+    "firstName": "John",
+    "lastName": "Admin",
+    "role": "ADMIN",
+    "phone": "4567890"
+  }'
+
+
+### Register a Loan Officer
+curl -X POST http://localhost:9005/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "officer@microloan.com",
+    "password": "Officer123!",
+    "firstName": "Jane",
+    "lastName": "Officer",
+    "role": "LOAN_OFFICER",
+    "phone": "4567891"
+  }'
+
+
+### Register a Borrower
+curl -X POST http://localhost:9005/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "borrower@example.com",
+    "password": "Borrower123!",
+    "firstName": "Mike",
+    "lastName": "Smith",
+    "role": "BORROWER",
+    "phone": "+1234567892"
+  }'
+
+
+### Login as Admin
+curl -X POST http://localhost:9005/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "admin@microloan.com",
+    "password": "Admin123!"
+  }'
+
+
+### Login as Borrower
+curl -X POST http://localhost:9005/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "borrower@example.com",
+    "password": "Borrower123!"
+  }'
+
+
+### Get Current User (requires token)
+curl -X GET http://localhost:9005/api/v1/auth/me \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN_HERE"
+
+
+### Refresh Token
+curl -X POST http://localhost:9005/api/v1/auth/refresh \
+  -H "Content-Type: application/json" \
+  -d '{
+    "refreshToken": "YOUR_REFRESH_TOKEN_HERE"
+  }'
+
+
+### Logout
+curl -X POST http://localhost:9005/api/v1/auth/logout \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN_HERE"

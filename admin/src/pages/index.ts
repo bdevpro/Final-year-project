@@ -1,0 +1,16 @@
+export { default as Dashboard } from "./Dashboard";
+export { default as Login } from "./Login";
+export { default as Borrowers } from "./Borrowers";
+export { default as AddBorrower } from "./AddBorrower";
+export { default as EditBorrower } from "./EditBorrower";
+export { default as ViewBorrower } from "./ViewBorrower";
+export { default as LoanApplications } from "./LoanApplications";
+export { default as ActiveLoans } from "./ActiveLoans";
+export { default as Disbursements } from "./Disbursements";
+export { default as Payments } from "./Payments";
+export { default as LoanProducts } from "./LoanProducts";
+export { default as Reports } from "./Reports";
+export { default as Accounting } from "./Accounting";
+export { default as UserManagement } from "./UserManagement";
+export { default as Settings } from "./Settings";
+export { default as Profile } from "./Profile";
